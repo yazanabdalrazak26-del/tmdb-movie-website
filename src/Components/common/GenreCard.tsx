@@ -1,0 +1,27 @@
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { Link } from 'react-router-dom'
+import type { GenersType } from '../../api/types'
+
+function MoviesGenerCard({genre} : {genre: GenersType}) {
+  return (
+    <div className='h-80 flex justify-center items-center bg-dark-20'>
+
+        <Link to={`/movies-geners/${genre.id}`} className='h-100 w-full flex justify-center items-center '>
+            <div className='m-4 mb-8 h-[70%] w-full bg-cover bg-center' style={{backgroundImage: `url(${genre.img})`}}>
+            </div>
+            
+            <div className='absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-black via-black/80 to-transparent flex items-end justify-center pb-5'>
+                <div className='flex items-end justify-center text-xl text-white gap-2 bg-gradient-to-t from-black via-black/50 to-transparent w-full'>
+                    <p>{genre.title}</p>
+                    <FontAwesomeIcon className=' text-xl' icon={faArrowRight}/>
+                </div>
+                
+            </div>
+
+        </Link>
+    </div>
+  )
+}
+
+export default MoviesGenerCard
